@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Marketing Services</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f9f9f9; color: #333;
+    }
+    header {
+      background: #0047ab;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeIn 1s ease forwards;
+    }
+    .btn {
+      background: #ff6600;
+      color: white;
+      padding: 15px 30px;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .btn:hover { background: #e65500; }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h2 { color: #0047ab; }
+    section {
+      margin-bottom: 50px;
+      animation: fadeInUp 1s forwards;
+    }
+    ul, ol { padding-left: 20px; }
+    footer {
+      background: #222;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 0.9em;
+    }
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: auto;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1em;
+    }
+    form button {
+      background: #0047ab;
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.3s ease;
+    }
+    form button:hover { background: #003377; }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Boost Your Business with Expert SEO & Content Creation</h1>
+  <p>Drive organic traffic, engage your audience, and grow your brand.</p>
+  <button class="btn" id="cta-button">Get Your Free Consultation</button>
+</header>
+
+<div class="container">
+
+  <section class="services">
+    <h2>Our Services</h2>
+    <h3>SEO Services</h3>
+    <ul>
+      <li>Keyword research & strategy</li>
+      <li>On-page & technical SEO</li>
+      <li>Link building & local SEO</li>
+    </ul>
+    <h3>Content Creation</h3>
+    <ul>
+      <li>Blog posts & articles</li>
+      <li>Website copywriting</li>
+      <li>Social media content</li>
+    </ul>
+  </section>
+
+  <section class="why-us">
+    <h2>Why Choose Us</h2>
+    <ul>
+      <li>Data-driven approach</li>
+      <li>Customized strategies</li>
+      <li>Transparent reporting</li>
+      <li>Proven results with case studies</li>
+    </ul>
+  </section>
+
+  <section class="process">
+    <h2>Our Process</h2>
+    <ol>
+      <li>Discovery & Research</li>
+      <li>Strategy Development</li>
+      <li>Implementation & Optimization</li>
+      <li>Reporting & Improvement</li>
+    </ol>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contact-form" action="YOUR_GOOGLE_SCRIPT_URL" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="email" name="email" placeholder="Your Email" required />
+      <input type="url" name="website" placeholder="Your Website (optional)" />
+      <textarea name="message" rows="5" placeholder="How can we help you?" required></textarea>
+      <button type="submit">Start Growing Today</button>
+    </form>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2025 Digital Marketing Services. All rights reserved.</p>
+</footer>
+
+<script>
+  // Smooth scroll to contact form
+  document.getElementById('cta-button').addEventListener('click', () => {
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // AJAX form submission
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const data = new URLSearchParams(formData);
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+      });
+
+      const result = await response.json();
+
+      if (result.result === 'success') {
+        alert('Thank you! We’ve received your message and sent a welcome email.');
+        form.reset();
+      } else {
+        alert('Oops! Something went wrong. Please try again later.');
+      }
+    } catch (err) {
+      alert('Error submitting the form. Check console.');
+      console.error(err);
+    }
+  });
+</script>
+
+</body>
+</html>
